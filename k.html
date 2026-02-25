@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Kritika 😭</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(180deg, #0f1021, #1b1d3a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Comic Sans MS', cursive;
+    color: #ffe6f0;
+}
+
+/* ✨ sparkles */
+.sparkle {
+    position: absolute;
+    font-size: 14px;
+    animation: sparkleFloat 7s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes sparkleFloat {
+    0% { transform: translateY(110vh) scale(0.6); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.3); opacity: 0; }
+}
+
+/* 🎞️ reel style entrance */
+.screen {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    padding: 35px;
+    border-radius: 30px;
+    width: 360px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(255,105,180,0.25);
+    animation: reelIn 1.2s ease forwards;
+}
+
+@keyframes reelIn {
+    from { transform: translateY(80px) scale(0.9); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+img {
+    width: 170px;
+    animation: floatCat 3s ease-in-out infinite;
+}
+
+@keyframes floatCat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+}
+
+h1 {
+    margin: 15px 0;
+    color: #ffb6d5;
+}
+
+/* buttons */
+button {
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    font-size: 16px;
+    margin: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.yes {
+    background: #ff5fa2;
+    color: white;
+    animation: softGlow 1.5s infinite;
+}
+
+@keyframes softGlow {
+    0% { box-shadow: 0 0 0 0 rgba(255,95,162,0.6); }
+    70% { box-shadow: 0 0 0 20px rgba(255,95,162,0); }
+    100% { box-shadow: 0 0 0 0 rgba(255,95,162,0); }
+}
+
+.no {
+    background: #444;
+    color: white;
+    position: relative;
+}
+
+/* 💌 popup */
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,16,33,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.5s ease;
+}
+
+.popupBox {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 25px;
+    font-size: 18px;
+    text-align: center;
+    color: #ffb6d5;
+    animation: pop 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes pop {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music">
+    <source src="blue-hair.mp3" type="audio/mpeg">
+</audio>
+
+<div class="screen" id="mainScreen">
+    <img src="https://i.pinimg.com/736x/55/29/24/552924c5d913f43785c58e07371f8e53.jpg">
+    <h1>Do you like me Kritika?😭👉👈🥀</h1>
+
+    <button class="yes" onclick="startSequence()">Yes 🌸</button>
+    <button class="no" onmouseover="moveNo()">No 🥺</button>
+</div>
+
+<script>
+/* ✨ sparkles */
+const sparkles = ["✨","⭐","🌟","💫","❀","✧"];
+setInterval(() => {
+    const s = document.createElement("div");
+    s.className = "sparkle";
+    s.innerHTML = sparkles[Math.floor(Math.random()*sparkles.length)];
+    s.style.left = Math.random()*100 + "vw";
+    s.style.fontSize = Math.random()*12 + 12 + "px";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 7000);
+}, 350);
+
+function moveNo() {
+    const btn = document.querySelector(".no");
+    btn.style.transform = `translate(${Math.random()*200-100}px, ${Math.random()*200-100}px)`;
+}
+
+/* 💌 dramatic sequence */
+const messages = [
+    "Wait… really?😋",
+    "That means i can be your muse🥀😭",
+    "Among all these black hearts,i long for the grey heart of yours",
+    "There’s one more thing I want to ask… 💌"
+];
+
+function startSequence() {
+    document.getElementById("music").play();
+    showPopup(0);
+}
+
+function showPopup(i) {
+    if (i >= messages.length) {
+        finalScreen();
+        return;
+    }
+    const p = document.createElement("div");
+    p.className = "popup";
+    p.innerHTML = `<div class="popupBox">${messages[i]}</div>`;
+    document.body.appendChild(p);
+
+    setTimeout(() => {
+        p.remove();
+        showPopup(i+1);
+    }, 4000);
+}
+
+/* 💖 final screen */
+function finalScreen() {
+    document.getElementById("mainScreen").innerHTML = `
+        <img src="https://i.pinimg.com/736x/6a/8e/38/6a8e382ac47e9a4abac382650b344427.jpg">
+        <h1>Will you be with me? 💌🌸</h1>
+        <button class="yes" onclick="finalYes()">Yes 💖</button>
+        <button class="no" onmouseover="moveNo()">No 🥺</button>
+    `;
+}
+
+function finalYes() {
+    const p = document.createElement("div");
+    p.className = "popup";
+    p.innerHTML = `<div class="popupBox">
+      hey 
+ik this slightly unnerving and out of the blue but if i will not say this i’ll regret i just wanna say that i like you and ever-since i first saw you for the very first time i found a place within which was  once long lost ,I am v certain of  how i feel and everything i am and everything i have is all yours forever and ever .💖<br>
+        Thank you for saying yes, Kritika 🌸✨
+    </div>`;
+    document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
